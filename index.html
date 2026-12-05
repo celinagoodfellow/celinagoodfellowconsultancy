@@ -9,6 +9,38 @@
   gtag('js', new Date());
 
   gtag('config', 'G-5H2XH845PF');
+
+  // Booking and purchase tracking: GA4 events, plus the visit's source passed to Calendly
+  (function () {
+    var src = 'direct';
+    try {
+      var p = new URLSearchParams(location.search);
+      var s = p.get('utm_source') || p.get('src') || '';
+      if (!s && document.referrer) {
+        var h = new URL(document.referrer).hostname.replace(/^www\./, '');
+        if (h.indexOf('celinagoodfellowconsultancy.com') === -1) s = h;
+      }
+      var saved = sessionStorage.getItem('cgc_source');
+      if (saved) { src = saved; } else { src = s || 'direct'; sessionStorage.setItem('cgc_source', src); }
+    } catch (e) {}
+    var page = location.pathname.replace(/^\/|\.html$/g, '') || 'home';
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      if (a.href.indexOf('calendly.com/') > -1) {
+        try {
+          var u = new URL(a.href);
+          u.searchParams.set('utm_source', src.slice(0, 100));
+          u.searchParams.set('utm_medium', 'website');
+          u.searchParams.set('utm_content', page);
+          a.href = u.toString();
+        } catch (err) {}
+        gtag('event', 'book_voice_audit_click', { cta_page: page, visit_source: src });
+      } else if (a.href.indexOf('payhip.com/') > -1) {
+        gtag('event', 'delivery_gap_checkout_click', { cta_page: page, visit_source: src });
+      }
+    }, true);
+  })();
 </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
