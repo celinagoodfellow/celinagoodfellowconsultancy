@@ -902,6 +902,21 @@ nav.menu-open .nav-toggle span:nth-child(1) { top: 21px; transform: rotate(45deg
 nav.menu-open .nav-toggle span:nth-child(2) { opacity: 0; }
 nav.menu-open .nav-toggle span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
 
+/* WHAT CLIENTS SAY: 2-3-2 layout for seven cards (desktop only).
+   Adding an eighth card? Change this to 3-2-3 or ask Claude to rebalance. */
+@media (min-width: 1025px) {
+    .testimonials-grid-232 {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    .testimonials-grid-232 .testimonial {
+        grid-column: span 2;
+    }
+    .testimonials-grid-232 .testimonial:nth-child(-n+2),
+    .testimonials-grid-232 .testimonial:nth-child(n+6) {
+        grid-column: span 3;
+    }
+}
+
 /* RESPONSIVE */
 @media (max-width: 768px) {
     nav {
