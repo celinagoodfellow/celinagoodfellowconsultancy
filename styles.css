@@ -206,7 +206,6 @@ section {
     width: 100%;
     border-radius: 50%;
     display: block;
-    filter: grayscale(10%);
 }
 
 .hero-headline em {
